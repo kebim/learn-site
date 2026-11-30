@@ -38,6 +38,29 @@ journalctl -u nginx -n 50 --no-pager
 ps aux --sort=-%mem | head
 kill -15 PID     # ask politely, then -9 if stuck</pre>`}]},
 {title:"Digital logic",lessons:[
+{id:"base-conversion",title:"Base Conversion and Data Representation",html:`<p>Conversion shortcuts:</p>
+<pre>Binary ↔ Octal
+Group by 3 bits
+ 
+Binary ↔ Hex
+Group by 4 bits
+ 
+Octal ↔ Hex
+Go through Binary
+ 
+Decimal → Any Base
+Repeated division by base
+ 
+Any Base → Decimal
+Multiply digits by powers of base
+</pre>
+<p>Example: <pre> Decimal → Binary : divide by 2
+Decimal → Octal : divide by 8
+Decimal → Hex : divide by 16
+ 
+Binary → Decimal : powers of 2
+Octal → Decimal : powers of 8
+Hex → Decimal : powers of 16 </pre> Hints: For Binary to Octal, group binary digits in sets of 3. For Binary to Hex, group binary digits in sets of 3. For Hex to Oct or Oct to Hex, always take Decimal as a bridge.</p>`},
 {id:"logic-gates",title:"Gates and truth tables",html:`<p>Digital circuits work on 0 and 1. Every circuit is built from a few gates.</p>
 <table><tr><th>A</th><th>B</th><th>AND</th><th>OR</th><th>XOR</th><th>NAND</th></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr></table>
 <p>NAND is <em>universal</em>: any other gate can be built from NAND alone.</p>`},
