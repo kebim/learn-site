@@ -76,3 +76,10 @@ h2.sec{display:flex;align-items:center;gap:.6rem}h2.sec::before{content:"";flex:
 @media(max-width:480px){.wrap,.mast{padding-left:.9rem;padding-right:.9rem}.btn{display:block;text-align:center;margin-right:0}.pills button{padding:.3rem .7rem;font-size:.9rem}.tl{display:inline-block;margin-top:.4rem}}
 
 .hero::before{inset:-1rem 0}html{overflow-x:clip}@media(max-width:860px){.term{box-shadow:4px 4px 0 var(--lime)}}
+
+/* ---- lesson widgets, topic headings, result lines ---- */
+.tp{display:block;padding:.7rem .6rem .15rem;font:700 .7rem system-ui;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.sub .tp{padding-left:.8rem}
+.result{border-left:4px solid var(--hi);background:var(--code);padding:.5rem 1rem;border-radius:4px;font-weight:600}
+.wg{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--lime);border-radius:10px;padding:1rem;margin:1.2rem 0}.wg pre{margin:.6rem 0}.wg table{margin:.6rem 0}
+.go.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}.wf{font-weight:700;min-height:1.4em}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Converting to and from decimal | Learn / Tech</title><meta name="description" content="Two methods cover every conversion that involves decimal: powers of the base to go into decimal, and repeated division to come out of decimal. Binary to..."><link rel="canonical" href="https://learn.mibekpandey.com.np/lessons/logic-bin-dec.html">
+<link rel="stylesheet" href="../style.css"><link rel="icon" href="../assets/logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Converting to and from decimal","description":"Two methods cover every conversion that involves decimal: powers of the base to go into decimal, and repeated division to come out of decimal. Binary to...","url":"https://learn.mibekpandey.com.np/lessons/logic-bin-dec.html","inLanguage":"en","author":{"@type":"Person","name":"Mibek Pandey"},"isPartOf":{"@type":"Course","name":"Digital logic"}}</script>
+<!-- AdSense: paste your script here after approval -->
+</head><body data-id="logic-bin-dec">
+<header class="mast"><a class="brand" href="../index.html"><img src="../assets/logo.png" alt="" onerror="this.remove()"><span><b>LEARN</b><i>/</i>TECH</span></a><nav class="menu" id="menu" aria-label="Primary"><div class="has-sub"><button type="button" aria-expanded="false">Learn &#9662;</button><div class="sub"><div class="grp"><b>Linux administration</b><a href="linux-fs.html">The filesystem layout</a><a href="linux-perms.html">Users and permissions</a><a href="linux-services.html">Processes and services</a><a href="linux-scripting.html">Shell scripting basics</a></div><div class="grp"><b>Digital logic</b><span class="tp">Data representation</span><a href="logic-bases.html">Number systems at a glance</a><a href="logic-bin-dec.html">Converting to and from decimal</a><a href="logic-grouping.html">Binary, octal and hex shortcuts</a><a href="logic-datarep.html">Data representation: bits, bytes, text and signed numbers</a><a href="logic-conv-practice.html">Base conversion practice</a><a href="logic-gates.html">Gates and truth tables</a><a href="logic-bool.html">Boolean algebra</a><a href="logic-ff.html">Flip-flops: SR, D, JK and T</a><a href="logic-kmap.html">Karnaugh maps</a><a href="logic-adder.html">Building an adder</a><a href="logic-counters.html">Registers and counters</a><a href="logic-build.html">Designing and testing a circuit</a></div><div class="grp"><b>Computer architecture</b><a href="arch-cycle.html">The fetch-decode-execute cycle</a><a href="arch-memory.html">The memory hierarchy</a><a href="arch-pipeline.html">Pipelining and hazards</a><a href="arch-isa.html">Instruction sets</a><a href="arch-twos.html">Number systems and two's complement</a></div><div class="grp"><b>Operating systems</b><a href="os-sched.html">CPU scheduling algorithms</a><a href="os-paging.html">Paging and virtual memory</a></div></div></div><a href="../index.html#roadmaps">Roadmaps</a><a href="../index.html#notes">Notes</a><a href="about.html">About</a></nav><div class="search"><input id="q" type="search" placeholder="Search lessons  ( / )" aria-label="Search lessons" autocomplete="off"><div id="sr" hidden></div></div><button id="theme" class="ib" aria-label="Toggle light or dark theme">&#9680;</button><a class="xlink" href="https://tech.mibekpandey.com.np">Open Tech &#8599;</a><button class="burger" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button></header>
+<main><div class="wrap page"><aside aria-label="Digital logic"><b>Digital logic</b><span class="tp">Data representation</span><a href="logic-bases.html" data-id="logic-bases" class="">Number systems at a glance</a><a href="logic-bin-dec.html" data-id="logic-bin-dec" class="on">Converting to and from decimal</a><a href="logic-grouping.html" data-id="logic-grouping" class="">Binary, octal and hex shortcuts</a><a href="logic-datarep.html" data-id="logic-datarep" class="">Data representation: bits, bytes, text and signed numbers</a><a href="logic-conv-practice.html" data-id="logic-conv-practice" class="">Base conversion practice</a><a href="logic-gates.html" data-id="logic-gates" class="">Gates and truth tables</a><a href="logic-bool.html" data-id="logic-bool" class="">Boolean algebra</a><a href="logic-ff.html" data-id="logic-ff" class="">Flip-flops: SR, D, JK and T</a><a href="logic-kmap.html" data-id="logic-kmap" class="">Karnaugh maps</a><a href="logic-adder.html" data-id="logic-adder" class="">Building an adder</a><a href="logic-counters.html" data-id="logic-counters" class="">Registers and counters</a><a href="logic-build.html" data-id="logic-build" class="">Designing and testing a circuit</a><div id="toc"></div></aside>
+<article><p class="crumb"><a href="../index.html">Learn</a> &rsaquo; Digital logic &middot; about 2 min read</p>
+<div class="lang" role="group" aria-label="Language"><button data-l="en" class="on">English</button><button data-l="ne" disabled title="Nepali version coming soon">नेपाली</button></div>
+<p class="note2" id="nn" hidden>नेपाली संस्करण छिट्टै आउँदैछ। Nepali version coming soon; showing English.</p>
+<h1 id="t" data-en="Converting to and from decimal" data-ne="">Converting to and from decimal</h1>
+<div id="b-en" lang="en"><p>Two methods cover every conversion that involves decimal: <b>powers of the base</b> to go <em>into</em> decimal, and <b>repeated division</b> to come <em>out</em> of decimal.</p>
+<h3>Binary to decimal</h3>
+<p>Multiply each bit by its positional weight and add. Convert <code>101101</code>:</p>
+<table><tr><th>Bit</th><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><th>Weight</th><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr></table>
+<p>(1&times;32) + (0&times;16) + (1&times;8) + (1&times;4) + (0&times;2) + (1&times;1) = 32 + 8 + 4 + 1</p>
+<p class="result">101101<sub>2</sub> = 45<sub>10</sub></p>
+<h3>Decimal to binary</h3>
+<p>Divide by 2 again and again, writing each remainder. Then read the remainders <b>from the bottom up</b>.</p>
+<pre>45 / 2 = 22 remainder 1
+22 / 2 = 11 remainder 0
+11 / 2 =  5 remainder 1
+ 5 / 2 =  2 remainder 1
+ 2 / 2 =  1 remainder 0
+ 1 / 2 =  0 remainder 1</pre>
+<p class="result">45<sub>10</sub> = 101101<sub>2</sub></p>
+<h3>Octal and decimal</h3>
+<p>Use powers of 8 going in, and division by 8 coming out.</p>
+<pre>563 (octal) = 5x64 + 6x8 + 3x1 = 320 + 48 + 3 = 371
+
+371 / 8 = 46 remainder 3
+ 46 / 8 =  5 remainder 6
+  5 / 8 =  0 remainder 5     read upward: 563</pre>
+<p class="result">563<sub>8</sub> = 371<sub>10</sub></p>
+<h3>Hexadecimal and decimal</h3>
+<p>Use powers of 16 going in, and division by 16 coming out. Remember A = 10 ... F = 15.</p>
+<pre>2AF (hex) = 2x256 + 10x16 + 15x1 = 512 + 160 + 15 = 687
+
+687 / 16 = 42 remainder 15 (F)
+ 42 / 16 =  2 remainder 10 (A)
+  2 / 16 =  0 remainder  2     read upward: 2AF</pre>
+<p class="result">2AF<sub>16</sub> = 687<sub>10</sub></p>
+<div class="note2"><b>Common mistakes:</b> reading the remainders downward instead of upward; writing 10 or 15 instead of A or F; forgetting that the rightmost digit has weight 1 (power 0), not the base.</div>
+<h3>Watch the steps happen</h3>
+<div data-widget="convert"></div>
+<h3>Practice</h3>
+<p>1. Convert 11001<sub>2</sub> to decimal.</p><details><summary>Show answer</summary><p>16 + 8 + 1 = <b>25</b>.</p></details>
+<p>2. Convert 100<sub>10</sub> to binary.</p><details><summary>Show answer</summary><p>100 = 64 + 32 + 4, so <b>1100100</b>.</p></details>
+<p>3. Convert 3E<sub>16</sub> to decimal.</p><details><summary>Show answer</summary><p>3&times;16 + 14 = <b>62</b>.</p></details></div>
+<section class="quiz" data-a="1" data-why="32 + 8 + 4 + 1 = 45. The 1 bits sit at the 32, 8, 4 and 1 places."><h3>Check yourself</h3><p>What is 101101 (binary) in decimal?</p><button data-k="0">35</button><button data-k="1">45</button><button data-k="2">55</button><p id="qa" role="status"></p></section>
+<button id="dn" class="go" data-id="logic-bin-dec">Mark as complete</button>
+<div class="pn"><span><a href="logic-bases.html">&larr; Number systems at a glance</a></span><span><a href="logic-grouping.html">Binary, octal and hex shortcuts &rarr;</a></span></div></article></div></main>
+<footer><a href="../index.html#notes">Notes</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><p>A practical study companion for building technical confidence one useful action at a time.</p><p id="vc" data-ns="learn" data-url=""></p></footer>
+<script src="../lesson.js"></script></body></html>

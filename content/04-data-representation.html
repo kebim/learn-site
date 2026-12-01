@@ -1,0 +1,34 @@
+---
+id: logic-datarep
+course: Digital logic
+title: Data representation: bits, bytes, text and signed numbers
+topic: Data representation
+order: 4
+before: logic-gates
+quiz: How many different values can 8 bits store?
+options: 128 | 255 | 256
+answer: 3
+why: Each bit doubles the count, so 8 bits give 2^8 = 256 values (0 to 255 when unsigned).
+---
+<p>Everything a computer stores (numbers, letters, colours, photos, music) is a pattern of bits. <b>Data representation</b> is the set of agreements about what each pattern means.</p>
+<h3>Bits, nibbles and bytes</h3>
+<p>A <b>bit</b> is one binary digit. Four bits make a <b>nibble</b> (one hex digit). Eight bits make a <b>byte</b> (two hex digits). N bits can hold 2<sup>N</sup> different patterns.</p>
+<table><tr><th>Bits</th><th>Patterns</th><th>Unsigned range</th><th>Signed (two's complement)</th></tr><tr><td>4</td><td>16</td><td>0 to 15</td><td>-8 to 7</td></tr><tr><td>8</td><td>256</td><td>0 to 255</td><td>-128 to 127</td></tr><tr><td>16</td><td>65,536</td><td>0 to 65,535</td><td>-32,768 to 32,767</td></tr><tr><td>32</td><td>4,294,967,296</td><td>0 to 4,294,967,295</td><td>about -2.1 billion to 2.1 billion</td></tr></table>
+<h3>Why hexadecimal is everywhere</h3>
+<p>One byte is always exactly two hex digits, so hex is a short, readable way to write bytes. The web colour <code>#FF8800</code> is three bytes: red FF = 255, green 88 = 136, blue 00 = 0 (an orange). Memory addresses such as <code>0x7FFF</code> and network (MAC) addresses are written in hex for the same reason.</p>
+<h3>Text: ASCII and Unicode</h3>
+<p>Text is stored by giving every character a number. ASCII uses 7 bits for English letters, digits and symbols.</p>
+<table><tr><th>Character</th><th>Decimal</th><th>Hex</th><th>Binary</th></tr><tr><td>0</td><td>48</td><td>30</td><td>00110000</td></tr><tr><td>A</td><td>65</td><td>41</td><td>01000001</td></tr><tr><td>a</td><td>97</td><td>61</td><td>01100001</td></tr></table>
+<div class="note2"><b>Pattern to notice:</b> 'A' and 'a' differ by exactly 32, which is a single bit (the 0x20 bit). That is why changing case is a one-bit operation.</div>
+<p><b>Unicode</b> gives a number to every character in every language. The Nepali letter &#2344; (na) is code point U+0928. In UTF-8, the encoding used on the web, it takes three bytes: <code>E0 A4 A8</code>. English letters take one byte, which is why Nepali text files are larger than English ones.</p>
+<h3>Signed numbers</h3>
+<p>To store negative numbers we reserve the top bit as a sign. Three schemes exist; here is -3 in 4 bits:</p>
+<table><tr><th>Scheme</th><th>+3</th><th>-3</th><th>How</th></tr><tr><td>Sign-magnitude</td><td>0011</td><td>1011</td><td class="l">Flip the sign bit only</td></tr><tr><td>One's complement</td><td>0011</td><td>1100</td><td class="l">Invert every bit</td></tr><tr><td>Two's complement</td><td>0011</td><td>1101</td><td class="l">Invert every bit, then add 1</td></tr></table>
+<p>Two's complement wins because the same adder circuit works for signed and unsigned numbers, and zero has only one form. See the full lesson on <a href="arch-twos.html">two's complement</a>, and check values with the <a href="https://tech.mibekpandey.com.np/#twos">two's complement tool</a>.</p>
+<h3>Other useful codes</h3>
+<p><b>BCD</b> (binary-coded decimal) stores each decimal digit in its own 4 bits: 59 becomes <code>0101 1001</code>. Calculators and clocks use it because showing digits is easy. <b>Gray code</b> counts so that only one bit changes at a time (000, 001, 011, 010, 110, 111, 101, 100), the same ordering used on the axes of a Karnaugh map.</p>
+<h3>Fractions: floating point</h3>
+<p>Real numbers use <b>IEEE 754</b> floating point. A 32-bit float has 1 sign bit, 8 exponent bits and 23 fraction bits. Many decimal fractions such as 0.1 cannot be written exactly in binary, which is why 0.1 + 0.2 shows a tiny error in most programming languages.</p>
+<h3>Quick check</h3>
+<p>1. How many bytes are needed to store the hex value <code>3F9A</code>?</p><details><summary>Show answer</summary><p>Two bytes: 3F and 9A.</p></details>
+<p>2. What is the ASCII code of 'B' in hex?</p><details><summary>Show answer</summary><p>'A' is 41, so 'B' is <b>42</b>.</p></details>

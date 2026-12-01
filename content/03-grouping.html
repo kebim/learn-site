@@ -1,0 +1,44 @@
+---
+id: logic-grouping
+course: Digital logic
+title: Binary, octal and hex shortcuts
+topic: Data representation
+order: 3
+before: logic-gates
+quiz: Convert binary 110101111010 to hexadecimal.
+options: D7A | B7A | D5A
+answer: 1
+why: Group in fours: 1101 0111 1010 = D 7 A.
+---
+<p>Binary, octal and hexadecimal are all powers of 2, so you can convert between them by <b>grouping bits</b>, with no arithmetic at all. This is the fastest skill in the whole topic.</p>
+<h3>Binary and octal: groups of 3</h3>
+<p>Because 8 = 2<sup>3</sup>, one octal digit is exactly three bits. Group from the <b>right</b>.</p>
+<pre>101110011 (binary)
+101 110 011
+ 5   6   3       = 563 (octal)</pre>
+<p>Going back, replace each octal digit with its three bits: 5 = 101, 6 = 110, 3 = 011.</p>
+<p class="result">101110011<sub>2</sub> = 563<sub>8</sub></p>
+<h3>Binary and hexadecimal: groups of 4</h3>
+<p>Because 16 = 2<sup>4</sup>, one hex digit is exactly four bits.</p>
+<pre>110101111010 (binary)
+1101 0111 1010
+  D    7    A     = D7A (hex)</pre>
+<p>Going back: D = 1101, 7 = 0111, A = 1010.</p>
+<p class="result">110101111010<sub>2</sub> = D7A<sub>16</sub></p>
+<div class="note2"><b>Not a full group?</b> Pad zeros on the <em>left</em>. For 1011011, write 0101 1011 and read 5B. Zeros on the left never change a value.</div>
+<h3>Octal and hex: use binary as the bridge</h3>
+<p>Never convert octal and hex directly. Go through binary.</p>
+<pre>753 (octal) -> 111 101 011
+regroup in 4: 0001 1110 1011
+                 1    E    B   = 1EB (hex)
+
+3A7 (hex)   -> 0011 1010 0111
+regroup in 3: 001 110 100 111
+                1   6   4   7  = 1647 (octal)</pre>
+<p class="result">753<sub>8</sub> = 1EB<sub>16</sub> &nbsp;and&nbsp; 3A7<sub>16</sub> = 1647<sub>8</sub></p>
+<h3>Check your work</h3>
+<div data-widget="convert"></div>
+<h3>Practice</h3>
+<p>1. Convert 11110000<sub>2</sub> to hex.</p><details><summary>Show answer</summary><p>1111 0000 = <b>F0</b>.</p></details>
+<p>2. Convert 2F<sub>16</sub> to binary.</p><details><summary>Show answer</summary><p>0010 1111 = <b>101111</b>.</p></details>
+<p>3. Convert 77<sub>8</sub> to hex.</p><details><summary>Show answer</summary><p>111 111 = 11 1111 = 0011 1111 = <b>3F</b>.</p></details>

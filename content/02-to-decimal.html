@@ -1,0 +1,50 @@
+---
+id: logic-bin-dec
+course: Digital logic
+title: Converting to and from decimal
+topic: Data representation
+order: 2
+before: logic-gates
+quiz: What is 101101 (binary) in decimal?
+options: 35 | 45 | 55
+answer: 2
+why: 32 + 8 + 4 + 1 = 45. The 1 bits sit at the 32, 8, 4 and 1 places.
+---
+<p>Two methods cover every conversion that involves decimal: <b>powers of the base</b> to go <em>into</em> decimal, and <b>repeated division</b> to come <em>out</em> of decimal.</p>
+<h3>Binary to decimal</h3>
+<p>Multiply each bit by its positional weight and add. Convert <code>101101</code>:</p>
+<table><tr><th>Bit</th><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><th>Weight</th><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr></table>
+<p>(1&times;32) + (0&times;16) + (1&times;8) + (1&times;4) + (0&times;2) + (1&times;1) = 32 + 8 + 4 + 1</p>
+<p class="result">101101<sub>2</sub> = 45<sub>10</sub></p>
+<h3>Decimal to binary</h3>
+<p>Divide by 2 again and again, writing each remainder. Then read the remainders <b>from the bottom up</b>.</p>
+<pre>45 / 2 = 22 remainder 1
+22 / 2 = 11 remainder 0
+11 / 2 =  5 remainder 1
+ 5 / 2 =  2 remainder 1
+ 2 / 2 =  1 remainder 0
+ 1 / 2 =  0 remainder 1</pre>
+<p class="result">45<sub>10</sub> = 101101<sub>2</sub></p>
+<h3>Octal and decimal</h3>
+<p>Use powers of 8 going in, and division by 8 coming out.</p>
+<pre>563 (octal) = 5x64 + 6x8 + 3x1 = 320 + 48 + 3 = 371
+
+371 / 8 = 46 remainder 3
+ 46 / 8 =  5 remainder 6
+  5 / 8 =  0 remainder 5     read upward: 563</pre>
+<p class="result">563<sub>8</sub> = 371<sub>10</sub></p>
+<h3>Hexadecimal and decimal</h3>
+<p>Use powers of 16 going in, and division by 16 coming out. Remember A = 10 ... F = 15.</p>
+<pre>2AF (hex) = 2x256 + 10x16 + 15x1 = 512 + 160 + 15 = 687
+
+687 / 16 = 42 remainder 15 (F)
+ 42 / 16 =  2 remainder 10 (A)
+  2 / 16 =  0 remainder  2     read upward: 2AF</pre>
+<p class="result">2AF<sub>16</sub> = 687<sub>10</sub></p>
+<div class="note2"><b>Common mistakes:</b> reading the remainders downward instead of upward; writing 10 or 15 instead of A or F; forgetting that the rightmost digit has weight 1 (power 0), not the base.</div>
+<h3>Watch the steps happen</h3>
+<div data-widget="convert"></div>
+<h3>Practice</h3>
+<p>1. Convert 11001<sub>2</sub> to decimal.</p><details><summary>Show answer</summary><p>16 + 8 + 1 = <b>25</b>.</p></details>
+<p>2. Convert 100<sub>10</sub> to binary.</p><details><summary>Show answer</summary><p>100 = 64 + 32 + 4, so <b>1100100</b>.</p></details>
+<p>3. Convert 3E<sub>16</sub> to decimal.</p><details><summary>Show answer</summary><p>3&times;16 + 14 = <b>62</b>.</p></details>

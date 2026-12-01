@@ -1,0 +1,27 @@
+---
+id: logic-bases
+course: Digital logic
+title: Number systems at a glance
+topic: Data representation
+order: 1
+before: logic-gates
+quiz: Which digits does the hexadecimal system use?
+options: 0 to 7 | 0 to 9 only | 0 to 9 and A to F
+answer: 3
+why: Hexadecimal has base 16, so it needs 16 symbols: 0-9 plus A-F, which stand for 10-15.
+---
+<p>Computers work in <b>binary</b>, people read <b>decimal</b>, and engineers use <b>octal</b> and <b>hexadecimal</b> as compact ways to write long strings of bits. Once you can move between all four, reading memory dumps, colours and addresses becomes easy.</p>
+<h3>The four number systems</h3>
+<table><tr><th>System</th><th>Base</th><th>Digits used</th><th>Example for eleven</th></tr><tr><td>Binary</td><td>2</td><td>0, 1</td><td>1011</td></tr><tr><td>Octal</td><td>8</td><td>0-7</td><td>13</td></tr><tr><td>Decimal</td><td>10</td><td>0-9</td><td>11</td></tr><tr><td>Hexadecimal</td><td>16</td><td>0-9, A-F</td><td>B</td></tr></table>
+<div class="note2"><b>The big idea: position gives weight.</b> In decimal, 345 = 3 &times; 100 + 4 &times; 10 + 5 &times; 1. In binary, 1011 = 1 &times; 8 + 0 &times; 4 + 1 &times; 2 + 1 &times; 1 = 11. Every system works the same way; only the base changes.</div>
+<h3>Hexadecimal digits A to F</h3>
+<table><tr><th>Hex</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr><tr><td>Decimal</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td></tr><tr><td>Binary</td><td>1010</td><td>1011</td><td>1100</td><td>1101</td><td>1110</td><td>1111</td></tr></table>
+<h3>The memory table: learn it once</h3>
+<p>Almost every conversion becomes fast once you know the values 0 to 15 by heart.</p>
+<table><tr><th>Decimal</th><th>Binary</th><th>Octal</th><th>Hex</th></tr><tr><td>0</td><td>0000</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0001</td><td>1</td><td>1</td></tr><tr><td>2</td><td>0010</td><td>2</td><td>2</td></tr><tr><td>3</td><td>0011</td><td>3</td><td>3</td></tr><tr><td>4</td><td>0100</td><td>4</td><td>4</td></tr><tr><td>5</td><td>0101</td><td>5</td><td>5</td></tr><tr><td>6</td><td>0110</td><td>6</td><td>6</td></tr><tr><td>7</td><td>0111</td><td>7</td><td>7</td></tr><tr><td>8</td><td>1000</td><td>-</td><td>8</td></tr><tr><td>9</td><td>1001</td><td>-</td><td>9</td></tr><tr><td>10</td><td>1010</td><td>-</td><td>A</td></tr><tr><td>11</td><td>1011</td><td>-</td><td>B</td></tr><tr><td>12</td><td>1100</td><td>-</td><td>C</td></tr><tr><td>13</td><td>1101</td><td>-</td><td>D</td></tr><tr><td>14</td><td>1110</td><td>-</td><td>E</td></tr><tr><td>15</td><td>1111</td><td>-</td><td>F</td></tr></table>
+<h3>Which method for which conversion?</h3>
+<table><tr><th>Conversion</th><th>Method</th></tr><tr><td class="l">Binary &harr; Octal</td><td class="l">Group bits in threes (8 = 2<sup>3</sup>)</td></tr><tr><td class="l">Binary &harr; Hex</td><td class="l">Group bits in fours (16 = 2<sup>4</sup>)</td></tr><tr><td class="l">Octal &harr; Hex</td><td class="l">Go through binary as a bridge</td></tr><tr><td class="l">Decimal &rarr; any base</td><td class="l">Divide repeatedly by the base, read remainders upward</td></tr><tr><td class="l">Any base &rarr; Decimal</td><td class="l">Multiply each digit by its power of the base and add</td></tr></table>
+<h3>Try it yourself</h3>
+<p>Type a number, choose its base, and see all four forms with the working shown.</p>
+<div data-widget="convert"></div>
+<p>Need it on paper? <a href="../assets/conversions-cheatsheet.pdf">Download the one-page conversion cheat sheet (PDF)</a>.</p>

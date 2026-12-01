@@ -38,29 +38,6 @@ journalctl -u nginx -n 50 --no-pager
 ps aux --sort=-%mem | head
 kill -15 PID     # ask politely, then -9 if stuck</pre>`}]},
 {title:"Digital logic",lessons:[
-{id:"base-conversion",title:"Base Conversion and Data Representation",html:`<p>Conversion shortcuts:</p>
-<pre>Binary ↔ Octal
-Group by 3 bits
- 
-Binary ↔ Hex
-Group by 4 bits
- 
-Octal ↔ Hex
-Go through Binary
- 
-Decimal → Any Base
-Repeated division by base
- 
-Any Base → Decimal
-Multiply digits by powers of base
-</pre>
-<p>Example: <pre> Decimal → Binary : divide by 2
-Decimal → Octal : divide by 8
-Decimal → Hex : divide by 16
- 
-Binary → Decimal : powers of 2
-Octal → Decimal : powers of 8
-Hex → Decimal : powers of 16 </pre> Hints: For Binary to Octal, group binary digits in sets of 3. For Binary to Hex, group binary digits in sets of 3. For Hex to Oct or Oct to Hex, always take Decimal as a bridge.</p>`},
 {id:"logic-gates",title:"Gates and truth tables",html:`<p>Digital circuits work on 0 and 1. Every circuit is built from a few gates.</p>
 <table><tr><th>A</th><th>B</th><th>AND</th><th>OR</th><th>XOR</th><th>NAND</th></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr></table>
 <p>NAND is <em>universal</em>: any other gate can be built from NAND alone.</p>`},
@@ -209,11 +186,14 @@ const QUIZ={
 "os-sched":{q:"Which algorithm gives the lowest average waiting time?",o:["FCFS","SJF","Round robin"],a:1,why:"Shortest job first is optimal for average waiting time."},
 "os-paging":{q:"With 4 KB pages, how many bits is the offset?",o:["10","12","16"],a:1,why:"4 KB = 2^12 bytes, so 12 bits address inside a page."}
 };
+/* Lessons from the content/ folder (generated into extra.js by build.js) are merged here. */
+if(typeof EXTRA_COURSES!=="undefined")EXTRA_COURSES.forEach(x=>{let c=COURSES.find(c=>c.title===x.title);if(!c){c={title:x.title,lessons:[]};COURSES.push(c)}
+ x.lessons.forEach(l=>{if(l.quiz)QUIZ[l.id]=l.quiz;delete l.quiz;const bf=!!l.before,at=l.before||l.after,i=at?c.lessons.findIndex(z=>z.id===at):-1;delete l.before;delete l.after;if(i>=0)c.lessons.splice(bf?i:i+1,0,l);else c.lessons.push(l)})});
 const PAGES={
  notes:{title:"Notes",html:`<p>Short study notes that do not need a full lesson. Add yours here in <code>PAGES.notes</code>.</p><h3>Write what you did</h3><p>After each session, record the command you ran, what you expected and what happened. A personal command glossary becomes your fastest reference.</p><h3>Work in small stages</h3><p>Pick one stage of one roadmap, build a small lab, write down the result, then continue.</p>`}
 };
 const MENU=[
- {title:"Learn",children:COURSES.map(c=>({title:c.title,children:c.lessons.map(l=>({title:l.title,id:l.id}))}))},
+ {title:"Learn",children:COURSES.map(c=>({title:c.title,children:c.lessons.map(l=>({title:l.title,id:l.id,topic:l.topic}))}))},
  {title:"Roadmaps",id:"roadmaps"},
  {title:"Notes",id:"notes"},
  {title:"About",href:"about.html"}

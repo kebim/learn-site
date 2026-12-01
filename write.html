@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Lesson writer | Learn / Tech</title>
+<link rel="stylesheet" href="style.css"><script src="extra.js"></script><script src="content.js"></script></head><body>
+<header class="mast"><a class="brand" href="index.html"><span><b>LEARN</b><i>/</i>TECH</span></a><span class="eyebrow" style="margin-left:auto">Lesson writer</span></header>
+<main class="wrap" style="max-width:62rem;padding-top:1.5rem;padding-bottom:3rem">
+<h1>Lesson writer</h1><p class="d">Fill in the form, press <b>Download file</b>, then upload that file into the <code>content</code> folder of your repository. No code editing needed.</p>
+<div class="g"><div><label for="lg">Type</label><select id="lg"><option value="en">New lesson (English)</option><option value="ne">Nepali version of an existing lesson</option></select></div>
+<div id="cw"><label for="co">Course</label><select id="co"></select></div><div id="cnw" hidden><label for="cn">New course name</label><input id="cn"></div><div id="nw" hidden><label for="nl">Lesson to translate</label><select id="nl"></select></div></div>
+<div class="g"><div><label for="ti">Title</label><input id="ti" autocomplete="off"></div><div id="idw"><label for="id">ID (letters, numbers, hyphens)</label><input id="id" autocomplete="off"></div><div id="tpw"><label for="tp">Topic heading (optional)</label><input id="tp" placeholder="e.g. Data representation"></div><div id="psw"><label for="ps">Position</label><select id="ps"></select></div></div>
+<label for="bd">Lesson text (HTML)</label><div class="pills" id="sn"></div><textarea id="bd" rows="14" spellcheck="true"></textarea>
+<div id="qz"><h3>Quiz question (optional)</h3><label for="qq">Question</label><input id="qq"><label for="qo">Options, one per line</label><textarea id="qo" rows="3"></textarea><div class="g"><div><label for="qa">Number of the correct option (1, 2, 3...)</label><input id="qa" inputmode="numeric"></div><div><label for="qw">Explanation</label><input id="qw"></div></div></div>
+<p class="err" id="er"></p><p><button class="go" id="dl">Download file</button> <button class="go alt" id="cp">Copy text</button> <span class="d" id="fn"></span></p>
+<h2>Preview</h2><article id="pv" style="border:1px solid var(--line);border-radius:10px;padding:1rem;background:var(--card)"></article>
+<p class="d">Live converter and practice widgets appear only on the published lesson page.</p></main>
+<script>
+const $=id=>document.getElementById(id),flat=COURSES.flatMap(c=>c.lessons.map(l=>({...l,c:c.title})));
+$("co").innerHTML=COURSES.map(c=>`<option>${c.title}</option>`).join("")+'<option value="__new">New course...</option>';
+$("nl").innerHTML=flat.map(l=>`<option value="${l.id}">${l.title} (${l.id})</option>`).join("");
+const SN={"Heading":"<h3>Heading</h3>\n","Paragraph":"<p>Text here.</p>\n","Code block":"<pre>command here</pre>\n","Table":"<table><tr><th>A</th><th>B</th></tr><tr><td>1</td><td>2</td></tr></table>\n","Note":'<div class="note2"><b>Note:</b> text</div>\n',"Result line":'<p class="result">Result goes here</p>\n',"Practice answer":"<details><summary>Show answer</summary><p>Answer here.</p></details>\n","Base converter":'<div data-widget="convert"></div>\n',"Practice generator":'<div data-widget="practice"></div>\n'};
+$("sn").innerHTML='<span class="gl">Insert</span>'+Object.keys(SN).map(k=>`<button type="button">${k}</button>`).join("");
+$("sn").onclick=e=>{const k=e.target.textContent;if(!SN[k]||e.target.tagName!=="BUTTON")return;const t=$("bd"),s=t.selectionStart;t.value=t.value.slice(0,s)+SN[k]+t.value.slice(t.selectionEnd);t.focus();t.selectionStart=t.selectionEnd=s+SN[k].length;go()};
+let idTouched=false;$("id").oninput=()=>{idTouched=true;go()};
+$("ti").oninput=()=>{if(!idTouched&&$("lg").value==="en")$("id").value=$("ti").value.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);go()};
+function pos(){const c=$("co").value;const ls=(COURSES.find(x=>x.title===c)||{lessons:[]}).lessons;$("ps").innerHTML='<option value="">At the end of the course</option>'+ls.map(l=>`<option value="after: ${l.id}">After: ${l.title}</option>`).join("")+ls.map(l=>`<option value="before: ${l.id}">Before: ${l.title}</option>`).join("")}
+function go(){const ne=$("lg").value==="ne";$("cw").hidden=$("idw").hidden=$("tpw").hidden=$("psw").hidden=$("qz").hidden=ne;$("nw").hidden=!ne;$("cnw").hidden=ne||$("co").value!=="__new";
+const title=$("ti").value.trim(),body=$("bd").value.trim(),id=ne?$("nl").value:$("id").value.trim(),course=$("co").value==="__new"?$("cn").value.trim():$("co").value,er=[];
+if(!title)er.push("Enter a title.");if(!body)er.push("Enter the lesson text.");
+if(!ne){if(!/^[a-z0-9-]+$/.test(id))er.push("The ID may only use lowercase letters, numbers and hyphens.");else if(flat.some(l=>l.id===id))er.push("The ID '"+id+"' is already used. Choose another.");if(!course)er.push("Enter the course name.")}
+const q=$("qq").value.trim(),opts=$("qo").value.split("\n").map(s=>s.trim()).filter(Boolean),a=parseInt($("qa").value);
+if(!ne&&q&&(opts.length<2||!(a>=1&&a<=opts.length)))er.push("For a quiz, enter at least two options and the number of the correct one.");
+let h=["---","id: "+id];if(ne)h.push("title: "+title);else{h.push("course: "+course,"title: "+title);if($("tp").value.trim())h.push("topic: "+$("tp").value.trim());if($("ps").value)h.push($("ps").value);if(q&&opts.length>1&&a>=1&&a<=opts.length)h.push("quiz: "+q,"options: "+opts.join(" | "),"answer: "+a,"why: "+$("qw").value.trim())}
+h.push("---");const out=h.join("\n")+"\n"+body+"\n",name=(ne?id+".ne":id)+".html";
+$("er").textContent=er.join(" ");$("dl").disabled=$("cp").disabled=!!er.length;$("fn").textContent=er.length?"":"Upload as content/"+name;
+$("pv").innerHTML="<h1>"+(title||"Lesson title")+"</h1>"+body;window.OUT={out,name}}
+$("dl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([OUT.out],{type:"text/html"}));a.download=OUT.name;a.click()};
+$("cp").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(OUT.out);$("cp").textContent="Copied";setTimeout(()=>$("cp").textContent="Copy text",1200)};
+["lg","nl","ti","tp","ps","bd","qq","qo","qa","qw","cn"].forEach(i=>$(i).addEventListener("input",go));$("co").onchange=()=>{pos();go()};$("lg").onchange=go;pos();go();
+</script></body></html>
