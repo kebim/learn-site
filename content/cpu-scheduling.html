@@ -1,0 +1,12 @@
+---
+id: cpu-scheduling
+course: Computer architecture
+title: CPU Scheduling
+after: arch-memory
+---
+What is CPU scheduling?
+<p>A computer usually has one CPU (or a few cores) but many processes that want to run. In a multiprogramming OS, when one process waits for I/O (disk, keyboard, network), the CPU should not sit idle - it should run another process. CPU scheduling is the decision of which ready process gets the CPU next, and for how long. The part of the OS that makes this decision is the CPU (short-term) scheduler.</p>
+
+
+Process states
+<p>A process moves between states during its life. Scheduling mainly deals with the Ready → Running transition.</p>
