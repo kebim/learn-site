@@ -1,0 +1,34 @@
+---
+id: arch-lmc
+course: Computer architecture
+title: Little Man Computer: the model and its instructions
+topic: Little Man Computer
+order: 6
+after: arch-cycle
+quiz: In the LMC, what does the instruction 515 do?
+options: Adds the value in mailbox 15 to the accumulator | Loads the value in mailbox 15 into the accumulator | Stores the accumulator in mailbox 15
+answer: 2
+why: The first digit 5 is the LDA (load) opcode and 15 is the mailbox address, so the accumulator receives the value stored in mailbox 15.
+---
+<p>The <b>Little Man Computer (LMC)</b> is a tiny, made-up computer designed in 1965 by Stuart Madnick at MIT to teach how real CPUs work. It has only 11 instructions, yet it shows the full <a href="arch-cycle.html">fetch-decode-execute cycle</a>, memory, registers, input, output and branching.</p>
+<h3>The story</h3>
+<p>Imagine a little man locked in a mail room. In front of him are 100 numbered mailboxes, each holding a three-digit number. He also has a calculator, an inbox, an outbox, and a hand counter that points to the next mailbox to read. He repeats one routine forever: go to the mailbox the counter points at, read the number as an instruction, do what it says, and add one to the counter.</p>
+<h3>The parts and their real equivalents</h3>
+<table><tr><th>In the story</th><th>In a real computer</th><th>In the LMC</th></tr><tr><td class="l">100 mailboxes</td><td class="l">Main memory (RAM)</td><td class="l">Addresses 00 to 99, each holding -999 to 999</td></tr><tr><td class="l">Calculator</td><td class="l">Accumulator and ALU</td><td class="l">One register, ACC</td></tr><tr><td class="l">Hand counter</td><td class="l">Program counter (PC)</td><td class="l">Holds the address of the next instruction</td></tr><tr><td class="l">Slip of paper he reads</td><td class="l">Instruction register (IR)</td><td class="l">Holds the instruction being executed</td></tr><tr><td class="l">Inbox and outbox</td><td class="l">Input and output devices</td><td class="l">INP and OUT instructions</td></tr></table>
+<div class="note2"><b>Stored-program idea:</b> instructions and data live in the same mailboxes. Nothing but the program counter decides whether a number is treated as an instruction or as data. This is the von Neumann architecture used by nearly every computer today.</div>
+<h3>Instruction format</h3>
+<p>Each instruction is a three-digit number. The <b>first digit is the opcode</b> (what to do) and the <b>last two digits are the address</b> (which mailbox). So <code>306</code> means opcode 3 (STA) on mailbox 06: store the accumulator in mailbox 6.</p>
+<h3>The instruction set</h3>
+<table><tr><th>Mnemonic</th><th>Code</th><th>What it does</th></tr><tr><td>ADD x</td><td>1xx</td><td class="l">ACC = ACC + mailbox x</td></tr><tr><td>SUB x</td><td>2xx</td><td class="l">ACC = ACC - mailbox x</td></tr><tr><td>STA x</td><td>3xx</td><td class="l">Store: mailbox x = ACC</td></tr><tr><td>LDA x</td><td>5xx</td><td class="l">Load: ACC = mailbox x</td></tr><tr><td>BRA x</td><td>6xx</td><td class="l">Branch always: PC = x</td></tr><tr><td>BRZ x</td><td>7xx</td><td class="l">Branch if ACC is zero</td></tr><tr><td>BRP x</td><td>8xx</td><td class="l">Branch if ACC is positive or zero</td></tr><tr><td>INP</td><td>901</td><td class="l">ACC = next inbox value</td></tr><tr><td>OUT</td><td>902</td><td class="l">Write ACC to the outbox</td></tr><tr><td>HLT</td><td>000</td><td class="l">Stop the program</td></tr><tr><td>DAT n</td><td>none</td><td class="l">Not an instruction: reserves a mailbox holding n</td></tr></table>
+<p>Code 4xx is unused. <code>DAT</code> is an <em>assembler directive</em>: it only tells the assembler to set aside a mailbox for data.</p>
+<h3>One cycle in detail</h3>
+<p>Suppose the PC is 3 and mailbox 3 holds 512.</p>
+<pre>FETCH    IR  = mailbox[PC] = 512
+         PC  = PC + 1      = 4
+DECODE   opcode 5 = LDA, address = 12
+EXECUTE  ACC = mailbox[12]</pre>
+<p>Notice that the PC is advanced <em>before</em> the instruction runs. That is why a branch can simply overwrite it.</p>
+<h3>Limits of the model</h3>
+<p>The LMC has no multiply or divide, only decimal three-digit numbers, a single register and 100 words of memory. Real CPUs use binary, many registers, much larger memories and richer instruction sets, but the cycle they follow is exactly the same.</p>
+<h3>Try it now</h3>
+<p>Open the <a href="https://tech.mibekpandey.com.np/#lmc">LMC simulator</a> on the tech site, load an example and press Step to watch the PC, accumulator and mailboxes change. Then continue with <a href="arch-lmc-programs.html">LMC programming examples</a>.</p>

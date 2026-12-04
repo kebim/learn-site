@@ -1,0 +1,79 @@
+---
+id: arch-lmc-programs
+course: Computer architecture
+title: LMC assembly programming examples
+topic: Little Man Computer
+order: 7
+after: arch-lmc
+quiz: Which instruction jumps back unconditionally to repeat a loop?
+options: BRZ | BRA | BRP
+answer: 2
+why: BRA always branches. BRZ and BRP only branch when the accumulator is zero, or zero or positive.
+---
+<p>Machine code is just numbers, so people write <b>assembly language</b> with names instead. A small program called an <b>assembler</b> converts it to the three-digit codes. Two conveniences make assembly pleasant: <b>labels</b> (names for mailboxes) and <code>DAT</code> (reserving data mailboxes). Comments start with <code>//</code>.</p>
+<h3>Example 1: add two numbers</h3>
+<pre>      INP          // read the first number
+      STA first    // store it
+      INP          // read the second number
+      ADD first    // add the first
+      OUT          // output the sum
+      HLT
+first DAT 0</pre>
+<p>After assembling, the mailboxes hold:</p>
+<table><tr><th>Address</th><th>Code</th><th>Instruction</th></tr><tr><td>00</td><td>901</td><td class="l">INP</td></tr><tr><td>01</td><td>306</td><td class="l">STA first (first is at address 06)</td></tr><tr><td>02</td><td>901</td><td class="l">INP</td></tr><tr><td>03</td><td>106</td><td class="l">ADD first</td></tr><tr><td>04</td><td>902</td><td class="l">OUT</td></tr><tr><td>05</td><td>000</td><td class="l">HLT</td></tr><tr><td>06</td><td>000</td><td class="l">first DAT 0 (data)</td></tr></table>
+<p class="result">With inputs 7 and 5 the outbox shows 12.</p>
+<h3>Example 2: a loop that counts down</h3>
+<pre>      INP
+      STA n
+loop  LDA n
+      OUT
+      SUB one
+      STA n
+      BRP loop     // repeat while ACC is 0 or more
+      HLT
+n     DAT 0
+one   DAT 1</pre>
+<p>With input 3 the outbox shows 3, 2, 1, 0. After printing 0, the program subtracts 1, gets -1, and BRP does <em>not</em> branch, so execution falls through to HLT.</p>
+<div class="note2"><b>Why BRP includes zero:</b> the LMC has no separate "greater than" test. BRP checks only that the value is not negative.</div>
+<h3>Example 3: the larger of two numbers</h3>
+<pre>      INP
+      STA a
+      INP
+      STA b
+      SUB a        // ACC = b - a
+      BRP bbig     // b - a >= 0 means b is larger or equal
+      LDA a
+      OUT
+      HLT
+bbig  LDA b
+      OUT
+      HLT
+a     DAT 0
+b     DAT 0</pre>
+<p>Comparison in the LMC is always done by subtracting and then testing the sign of the result.</p>
+<h3>Example 4: multiply by repeated addition</h3>
+<p>There is no multiply instruction, so add <code>a</code> to a running total <code>b</code> times. The loop uses BRZ to stop when the counter reaches zero and BRA to jump back to the top. With inputs 6 and 7 the answer is 42. Load "Multiply by repeated addition" in the <a href="https://tech.mibekpandey.com.np/#lmc">simulator</a> and watch the total grow.</p>
+<h3>Debugging checklist</h3>
+<p>Always end with <code>HLT</code>; otherwise the little man runs on into whatever sits in the next mailboxes (your data), which usually gives an invalid instruction or wrong results. Put <code>DAT</code> lines after the last instruction. Remember that a label names an <em>address</em>, so <code>LDA n</code> loads the value stored at n. Use Step to find the first line where ACC is not what you expected.</p>
+<h3>Practice</h3>
+<p>1. Write a program that reads a number and outputs double its value.</p><details><summary>Show answer</summary><pre>INP
+STA x
+ADD x
+OUT
+HLT
+x DAT 0</pre></details>
+<p>2. What does this program do?</p><pre>INP
+BRZ end
+OUT
+end HLT</pre><details><summary>Show answer</summary><p>It outputs the input unless the input is zero, in which case it skips straight to HLT.</p></details>
+<p>3. Change the countdown so it stops at 1 instead of 0.</p><details><summary>Show answer</summary><pre>      INP
+      STA n
+loop  LDA n
+      OUT
+      SUB one
+      STA n
+      BRZ end      // stop as soon as n reaches 0
+      BRA loop
+end   HLT
+n     DAT 0
+one   DAT 1</pre><p>With input 3 it prints 3, 2, 1. Notice the trade-off: an input of 0 would never stop, because n goes negative and BRZ is never true. Real programs check for such cases.</p></details>
