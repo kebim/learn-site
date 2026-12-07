@@ -10,7 +10,7 @@
                     to MENU, and for id-pages add the page to PAGES.
    ADD A ROADMAP  : add an object to ROADMAPS (copy an existing one).
    ===================================================================== */
-const SITE={counter:"learn",counterUrl:"" /* paste your Cloudflare Worker URL here */,learn:"https://learn.mibekpandey.com.np",tech:"https://tech.mibekpandey.com.np"};
+const SITE={counter:"learn",counterUrl:(typeof SITE_CONFIG!=="undefined"?SITE_CONFIG.counterUrl:"")||"",learn:"https://learn.mibekpandey.com.np",tech:"https://tech.mibekpandey.com.np"};
 const TOOLS_URL=SITE.tech;
 const HOME={eyebrow:"Learn / roadmaps for real practice",title:"Choose a track.<br><em>Build the fundamentals.</em><br>Ship proof of work.",
  summary:"Structured learning paths for IT, Linux, networking, cybersecurity, web development, and automation, designed around useful practice, not endless tabs.",
@@ -189,6 +189,7 @@ const QUIZ={
 /* Lessons from the content/ folder (generated into extra.js by build.js) are merged here. */
 if(typeof EXTRA_COURSES!=="undefined")EXTRA_COURSES.forEach(x=>{let c=COURSES.find(c=>c.title===x.title);if(!c){c={title:x.title,lessons:[]};COURSES.push(c)}
  x.lessons.forEach(l=>{if(l.quiz)QUIZ[l.id]=l.quiz;delete l.quiz;const bf=!!l.before,at=l.before||l.after,i=at?c.lessons.findIndex(z=>z.id===at):-1;delete l.before;delete l.after;if(i>=0)c.lessons.splice(bf?i:i+1,0,l);else c.lessons.push(l)})});
+const PRI=["Computer architecture","Digital logic"];COURSES.sort((a,b)=>(PRI.indexOf(a.title)+1||99)-(PRI.indexOf(b.title)+1||99));
 const PAGES={
  notes:{title:"Notes",html:`<p>Short study notes that do not need a full lesson. Add yours here in <code>PAGES.notes</code>.</p><h3>Write what you did</h3><p>After each session, record the command you ran, what you expected and what happened. A personal command glossary becomes your fastest reference.</p><h3>Work in small stages</h3><p>Pick one stage of one roadmap, build a small lab, write down the result, then continue.</p>`}
 };

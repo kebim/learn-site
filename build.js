@@ -34,7 +34,7 @@ flat.forEach((l,i)=>{const q=QUIZ[l.id],ne=l.ne,text=strip(l.html),desc=text.sli
 const ld=JSON.stringify({"@context":"https://schema.org","@type":"Article",headline:l.title,description:desc,url,inLanguage:ne?["en","ne"]:"en",author:{"@type":"Person",name:"Mibek Pandey"},isPartOf:{"@type":"Course",name:l.c.title}});
 const prev=flat[i-1],next=flat[i+1];
 const page=`<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${e(l.title)} | Learn / Tech</title><meta name="description" content="${e(desc)}"><link rel="canonical" href="${url}">
 <link rel="stylesheet" href="../style.css"><link rel="icon" href="../assets/logo.png">
 <script type="application/ld+json">${ld}</script>
@@ -51,9 +51,11 @@ ${q?`<section class="quiz" data-a="${q.a}" data-why="${e(q.why)}"><h3>Check your
 <button id="dn" class="go" data-id="${l.id}">Mark as complete</button>
 <div class="pn"><span>${prev?`<a href="${prev.id}.html">&larr; ${prev.title}</a>`:""}</span><span>${next?`<a href="${next.id}.html">${next.title} &rarr;</a>`:""}</span></div></article></div></main>
 <footer>${FOOTER.map(A).join("")}<p>${HOME.footer}</p><p id="vc" data-ns="${SITE.counter}" data-url="${SITE.counterUrl}"></p></footer>
-<script src="../lesson.js"></script></body></html>`;
+<script src="../site-config.js"></script><script src="../boot.js"></script><script src="../lesson.js"></script></body></html>`;
 fs.writeFileSync(path.join(__dirname,"lessons",l.id+".html"),page)});
 fs.writeFileSync(path.join(__dirname,"search.json"),JSON.stringify(flat.map(l=>({id:l.id,title:l.title,course:l.c.title,t:(l.title+" "+strip(l.html)).toLowerCase()}))));
 const pages=["index.html","about.html","contact.html","privacy.html","terms.html",...flat.map(l=>"lessons/"+l.id+".html")];
 fs.writeFileSync(path.join(__dirname,"sitemap.xml"),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(p=>`<url><loc>${SITE.learn}/${p==="index.html"?"":p}</loc></url>`).join("\n")}\n</urlset>\n`);
 console.log("Built",flat.length,"lesson pages");
+
+if(/YOUR-EMAIL/.test(fs.readFileSync(path.join(__dirname,"contact.html"),"utf8")))console.warn("\nWARNING: contact.html still has the placeholder email. Replace it before applying for AdSense.\n");

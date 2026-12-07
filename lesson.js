@@ -49,5 +49,5 @@ qi.oninput=async()=>{const v=qi.value.trim().toLowerCase();if(!v){sr.hidden=true
 sr.onclick=()=>{sr.hidden=true;qi.value=""};
 addEventListener("keydown",e=>{if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();qi.focus()}if(e.key==="Escape"){sr.hidden=true;qi.blur()}});
 // visitor counter
-(async()=>{const el=$("#vc"),s=el.dataset.ns,url=el.dataset.url;if(!s||!url)return;try{const k="v-"+s,h=sessionStorage.getItem(k)?"":"&hit=1",j=await(await fetch(url+"?site="+s+h)).json();sessionStorage.setItem(k,"1");if(Number.isFinite(j.count))el.textContent="Visitors: "+j.count.toLocaleString()}catch(e){}})();
+(async()=>{const el=$("#vc"),s=el.dataset.ns,url=el.dataset.url||(window.SITE_CONFIG||{}).counterUrl;if(!s||!url)return;try{const k="v-"+s,h=sessionStorage.getItem(k)?"":"&hit=1",j=await(await fetch(url+"?site="+s+h)).json();sessionStorage.setItem(k,"1");if(Number.isFinite(j.count))el.textContent="Visitors: "+j.count.toLocaleString()}catch(e){}})();
 })();
