@@ -9,13 +9,9 @@
 <url><loc>https://learn.mibekpandey.com.np/lessons/arch-isa.html</loc></url>
 <url><loc>https://learn.mibekpandey.com.np/lessons/arch-lmc.html</loc></url>
 <url><loc>https://learn.mibekpandey.com.np/lessons/arch-lmc-programs.html</loc></url>
-<<<<<<< HEAD
-=======
-<url><loc>https://learn.mibekpandey.com.np/lessons/arch-memory.html</loc></url>
-<url><loc>https://learn.mibekpandey.com.np/lessons/cpu-scheduling.html</loc></url>
->>>>>>> 60abe2139a80a1dc9783eae26a44173c9e0612ad
 <url><loc>https://learn.mibekpandey.com.np/lessons/arch-pipeline.html</loc></url>
 <url><loc>https://learn.mibekpandey.com.np/lessons/arch-memory.html</loc></url>
+<url><loc>https://learn.mibekpandey.com.np/lessons/cpu-scheduling.html</loc></url>
 <url><loc>https://learn.mibekpandey.com.np/lessons/logic-bases.html</loc></url>
 <url><loc>https://learn.mibekpandey.com.np/lessons/logic-bin-dec.html</loc></url>
 <url><loc>https://learn.mibekpandey.com.np/lessons/logic-grouping.html</loc></url>
@@ -27,7 +23,6 @@
 <url><loc>https://learn.mibekpandey.com.np/lessons/logic-kmap.html</loc></url>
 <url><loc>https://learn.mibekpandey.com.np/lessons/logic-adder.html</loc></url>
 <url><loc>https://learn.mibekpandey.com.np/lessons/logic-build.html</loc></url>
-<<<<<<< HEAD
 <url><loc>https://learn.mibekpandey.com.np/lessons/logic-ff.html</loc></url>
 <url><loc>https://learn.mibekpandey.com.np/lessons/logic-counters.html</loc></url>
 <url><loc>https://learn.mibekpandey.com.np/lessons/os-intro.html</loc></url>
@@ -35,15 +30,8 @@
 <url><loc>https://learn.mibekpandey.com.np/lessons/os-sched.html</loc></url>
 <url><loc>https://learn.mibekpandey.com.np/lessons/os-paging.html</loc></url>
 <url><loc>https://learn.mibekpandey.com.np/lessons/os-deadlock.html</loc></url>
-=======
->>>>>>> 60abe2139a80a1dc9783eae26a44173c9e0612ad
 <url><loc>https://learn.mibekpandey.com.np/lessons/linux-fs.html</loc></url>
 <url><loc>https://learn.mibekpandey.com.np/lessons/linux-perms.html</loc></url>
 <url><loc>https://learn.mibekpandey.com.np/lessons/linux-services.html</loc></url>
 <url><loc>https://learn.mibekpandey.com.np/lessons/linux-scripting.html</loc></url>
-<<<<<<< HEAD
-=======
-<url><loc>https://learn.mibekpandey.com.np/lessons/os-sched.html</loc></url>
-<url><loc>https://learn.mibekpandey.com.np/lessons/os-paging.html</loc></url>
->>>>>>> 60abe2139a80a1dc9783eae26a44173c9e0612ad
 </urlset>
