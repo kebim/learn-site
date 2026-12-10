@@ -1,0 +1,28 @@
+---
+id: os-processes
+course: Operating systems
+title: Processes and threads
+order: 9
+quiz: Which state does a process enter when it is waiting for disk input?
+options: Running | Ready | Waiting (blocked)
+answer: 3
+why: A blocked process cannot use the CPU until its input arrives, so it moves to the waiting state and the scheduler runs another process.
+---
+<p>A <b>program</b> is a file on disk. A <b>process</b> is a program that is running: it has its own memory, open files and CPU state. Ten copies of the same program are ten processes.</p>
+<h3>What a process contains</h3>
+<table><tr><th>Part</th><th>Holds</th></tr><tr><td class="l">Code (text)</td><td class="l">The instructions</td></tr><tr><td class="l">Data</td><td class="l">Global variables</td></tr><tr><td class="l">Heap</td><td class="l">Memory allocated while running (malloc, new)</td></tr><tr><td class="l">Stack</td><td class="l">Function calls and local variables</td></tr></table>
+<p>The OS keeps a <b>process control block (PCB)</b> for each process: its ID, state, program counter, registers, memory information and open files.</p>
+<h3>Process states</h3>
+<pre>New -> Ready -> Running -> Terminated
+         ^         |
+         |         v
+         +------ Waiting  (for input, disk, a timer ...)</pre>
+<p><b>Ready</b> means able to run but waiting for the CPU. <b>Running</b> means executing now. <b>Waiting</b> means blocked until an event occurs. The scheduler moves processes between Ready and Running.</p>
+<h3>Context switch</h3>
+<p>To switch from process A to B, the OS saves A's registers and program counter in its PCB and loads B's. This <b>context switch</b> is pure overhead, so a good scheduler does not switch too often.</p>
+<h3>Threads</h3>
+<p>A <b>thread</b> is a path of execution inside a process. Threads of one process share code, data and heap but each has its own stack and registers.</p>
+<table><tr><th></th><th>Process</th><th>Thread</th></tr><tr><td class="l">Memory</td><td class="l">Separate</td><td class="l">Shared with siblings</td></tr><tr><td class="l">Creation cost</td><td class="l">High</td><td class="l">Low</td></tr><tr><td class="l">If one crashes</td><td class="l">Others are safe</td><td class="l">The whole process may fail</td></tr></table>
+<div class="note2"><b>Try it on Linux:</b> <code>ps -ef</code> lists processes, <code>top</code> shows their state, and <code>ps -eLf</code> shows threads.</div>
+<h3>Practice</h3>
+<p>Why do threads of the same process communicate more easily than separate processes?</p><details><summary>Show answer</summary><p>They share the same memory, so one thread can read what another wrote. Separate processes need special tools such as pipes or shared memory. The cost is that shared data needs careful locking.</p></details>

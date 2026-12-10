@@ -1,0 +1,23 @@
+---
+id: os-deadlock
+course: Operating systems
+title: Deadlock
+order: 10
+quiz: How many conditions must hold together for a deadlock to occur?
+options: Two | Three | Four
+answer: 3
+why: The four Coffman conditions are mutual exclusion, hold and wait, no preemption and circular wait. Removing any one of them prevents deadlock.
+---
+<p>A <b>deadlock</b> happens when a group of processes each hold a resource and wait for another resource held by someone else in the group. Nobody can continue, and nothing breaks the circle.</p>
+<h3>A simple example</h3>
+<pre>Process P1: lock(A); lock(B); ...
+Process P2: lock(B); lock(A); ...
+
+P1 holds A and waits for B.   P2 holds B and waits for A.   Both wait forever.</pre>
+<h3>The four necessary conditions</h3>
+<table><tr><th>Condition</th><th>Meaning</th></tr><tr><td class="l">Mutual exclusion</td><td class="l">A resource can be used by only one process at a time</td></tr><tr><td class="l">Hold and wait</td><td class="l">A process holds one resource while waiting for another</td></tr><tr><td class="l">No preemption</td><td class="l">A resource cannot be taken away by force</td></tr><tr><td class="l">Circular wait</td><td class="l">P1 waits for P2, P2 waits for P3, ... and the last waits for P1</td></tr></table>
+<h3>Handling deadlock</h3>
+<p><b>Prevention:</b> break one condition. The easiest is to make every process lock resources in the same global order, which removes circular wait. <b>Avoidance:</b> grant a request only if the system stays in a safe state (the Banker's algorithm). <b>Detection and recovery:</b> let deadlocks happen, find the cycle, then terminate or roll back a process. <b>Ignore it:</b> many general-purpose systems accept the rare risk, which is called the ostrich approach.</p>
+<div class="note2"><b>In practice:</b> database engines detect deadlocks and abort one transaction. In your own code, acquire locks in a fixed order and hold them for as short a time as possible.</div>
+<h3>Practice</h3>
+<p>Fix the example above without changing what each process does.</p><details><summary>Show answer</summary><p>Make both processes lock A first and then B. With a single order there can be no cycle, so circular wait is impossible.</p></details>

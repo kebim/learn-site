@@ -2,7 +2,7 @@ name: Build lesson pages
 on:
   push:
     branches: [main]
-    paths: ["content.js", "build.js", "content/**"]
+    paths: ["content.js", "build.js", "content/**", "check.js", "style.css", "boot.js"]
 permissions:
   contents: write
 jobs:
@@ -14,6 +14,7 @@ jobs:
         with:
           node-version: 20
       - run: node build.js
+      - run: node check.js
       - run: |
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"

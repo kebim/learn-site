@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<!DOCTYPE html><html lang="en" data-site="learn"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="description" content="Lesson writer">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Lesson writer | Learn / Tech</title>
@@ -8,7 +8,7 @@
 <h1>Lesson writer</h1><p class="d">Fill in the form, press <b>Download file</b>, then upload that file into the <code>content</code> folder of your repository. No code editing needed.</p>
 <div class="g"><div><label for="lg">Type</label><select id="lg"><option value="en">New lesson (English)</option><option value="ne">Nepali version of an existing lesson</option></select></div>
 <div id="cw"><label for="co">Course</label><select id="co"></select></div><div id="cnw" hidden><label for="cn">New course name</label><input id="cn"></div><div id="nw" hidden><label for="nl">Lesson to translate</label><select id="nl"></select></div></div>
-<div class="g"><div><label for="ti">Title</label><input id="ti" autocomplete="off"></div><div id="idw"><label for="id">ID (letters, numbers, hyphens)</label><input id="id" autocomplete="off"></div><div id="tpw"><label for="tp">Topic heading (optional)</label><input id="tp" placeholder="e.g. Data representation"></div><div id="psw"><label for="ps">Position</label><select id="ps"></select></div></div>
+<div class="g"><div><label for="ti">Title</label><input id="ti" autocomplete="off"></div><div id="idw"><label for="id">ID (letters, numbers, hyphens)</label><input id="id" autocomplete="off"></div><div id="tpw"><label for="tp">Topic heading (optional)</label><input id="tp" list="tpl" placeholder="e.g. Data representation"><datalist id="tpl"></datalist></div><div id="psw"><label for="ps">Position</label><select id="ps"></select></div></div>
 <label for="bd">Lesson text (HTML)</label><div class="pills" id="sn"></div><textarea id="bd" rows="14" spellcheck="true"></textarea>
 <div id="qz"><h3>Quiz question (optional)</h3><label for="qq">Question</label><input id="qq"><label for="qo">Options, one per line</label><textarea id="qo" rows="3"></textarea><div class="g"><div><label for="qa">Number of the correct option (1, 2, 3...)</label><input id="qa" inputmode="numeric"></div><div><label for="qw">Explanation</label><input id="qw"></div></div></div>
 <p class="err" id="er"></p><p><button class="go" id="dl">Download file</button> <button class="go alt" id="cp">Copy text</button> <span class="d" id="fn"></span></p>
@@ -23,7 +23,7 @@ $("sn").innerHTML='<span class="gl">Insert</span>'+Object.keys(SN).map(k=>`<butt
 $("sn").onclick=e=>{const k=e.target.textContent;if(!SN[k]||e.target.tagName!=="BUTTON")return;const t=$("bd"),s=t.selectionStart;t.value=t.value.slice(0,s)+SN[k]+t.value.slice(t.selectionEnd);t.focus();t.selectionStart=t.selectionEnd=s+SN[k].length;go()};
 let idTouched=false;$("id").oninput=()=>{idTouched=true;go()};
 $("ti").oninput=()=>{if(!idTouched&&$("lg").value==="en")$("id").value=$("ti").value.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);go()};
-function pos(){const c=$("co").value;const ls=(COURSES.find(x=>x.title===c)||{lessons:[]}).lessons;$("ps").innerHTML='<option value="">At the end of the course</option>'+ls.map(l=>`<option value="after: ${l.id}">After: ${l.title}</option>`).join("")+ls.map(l=>`<option value="before: ${l.id}">Before: ${l.title}</option>`).join("")}
+function pos(){const c=$("co").value;const ls=(COURSES.find(x=>x.title===c)||{lessons:[]}).lessons;$("tpl").innerHTML=[...new Set(ls.map(l=>l.topic).filter(Boolean))].map(t=>`<option value="${t}">`).join("");$("ps").innerHTML='<option value="">At the end of the course</option>'+ls.map(l=>`<option value="after: ${l.id}">After: ${l.title}</option>`).join("")+ls.map(l=>`<option value="before: ${l.id}">Before: ${l.title}</option>`).join("")}
 function go(){const ne=$("lg").value==="ne";$("cw").hidden=$("idw").hidden=$("tpw").hidden=$("psw").hidden=$("qz").hidden=ne;$("nw").hidden=!ne;$("cnw").hidden=ne||$("co").value!=="__new";
 const title=$("ti").value.trim(),body=$("bd").value.trim(),id=ne?$("nl").value:$("id").value.trim(),course=$("co").value==="__new"?$("cn").value.trim():$("co").value,er=[];
 if(!title)er.push("Enter a title.");if(!body)er.push("Enter the lesson text.");

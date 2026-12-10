@@ -26,3 +26,6 @@ Nepali version: `content/my-lesson.ne.html` with a header of only `id:` (same id
 Handy HTML: `<h3>Heading</h3>`, `<pre>code</pre>`, `<table>`, `<div class="note2">note</div>`,
 `<p class="result">answer</p>`, `<details><summary>Show answer</summary><p>...</p></details>`,
 `<div data-widget="convert"></div>` (live base converter), `<div data-widget="practice"></div>` (practice generator).
+
+## Choosing where a lesson sits
+The `LAYOUT` list near the end of `content.js` controls each course, topic and lesson order. A lesson you add with write.html appears at the end of its course (or where you set Position) until you add its id to LAYOUT.

@@ -11,7 +11,7 @@ addEventListener("scroll",()=>{const h=root;bar.style.width=(h.scrollTop/((h.scr
 // completion
 const DONE=LS.get("done",[]),id=body.dataset.id,dn=$("#dn");
 const paint=()=>{dn.innerHTML=DONE.includes(id)?"Completed &#10003; (click to undo)":"Mark as complete";document.querySelectorAll("aside a[data-id]").forEach(a=>{const t=a.textContent.replace(/^\u2713 /,"");a.textContent=(DONE.includes(a.dataset.id)?"\u2713 ":"")+t})};
-dn.onclick=()=>{const k=DONE.indexOf(id);k<0?DONE.push(id):DONE.splice(k,1);LS.set("done",DONE);paint()};paint();
+LS.set("last",id);dn.onclick=()=>{const k=DONE.indexOf(id);k<0?DONE.push(id):DONE.splice(k,1);LS.set("done",DONE);paint()};paint();
 // language
 const ne=$("#b-ne"),T=$("#t");
 function lang(l){const useNe=l==="ne"&&ne;$("#b-en").hidden=!!useNe;if(ne)ne.hidden=!useNe;T.textContent=useNe?T.dataset.ne:T.dataset.en;$("#nn").hidden=!(l==="ne"&&!ne);document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));LS.set("lang",l);toc();copy()}

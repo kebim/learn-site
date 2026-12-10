@@ -190,6 +190,20 @@ const QUIZ={
 if(typeof EXTRA_COURSES!=="undefined")EXTRA_COURSES.forEach(x=>{let c=COURSES.find(c=>c.title===x.title);if(!c){c={title:x.title,lessons:[]};COURSES.push(c)}
  x.lessons.forEach(l=>{if(l.quiz)QUIZ[l.id]=l.quiz;delete l.quiz;const bf=!!l.before,at=l.before||l.after,i=at?c.lessons.findIndex(z=>z.id===at):-1;delete l.before;delete l.after;if(i>=0)c.lessons.splice(bf?i:i+1,0,l);else c.lessons.push(l)})});
 const PRI=["Computer architecture","Digital logic"];COURSES.sort((a,b)=>(PRI.indexOf(a.title)+1||99)-(PRI.indexOf(b.title)+1||99));
+/* ===== COURSE LAYOUT: the single place that controls how courses, topics and lessons are organised =====
+   Each course lists topics, each topic lists lesson ids in teaching order. A lesson that is not listed here stays at the end
+   of its own course, so lessons added with write.html always appear. Move an id to move a lesson. */
+const LAYOUT=[
+{course:"Computer architecture",topics:[{name:"Inside the CPU",ids:["arch-cycle","arch-isa"]},{name:"Little Man Computer",ids:["arch-lmc","arch-lmc-programs"]},{name:"Speed and memory",ids:["arch-pipeline","arch-memory"]}]},
+{course:"Digital logic",topics:[{name:"Data representation",ids:["logic-bases","logic-bin-dec","logic-grouping","logic-datarep","arch-twos","logic-conv-practice"]},{name:"Gates and Boolean algebra",ids:["logic-gates","logic-bool","logic-kmap"]},{name:"Combinational design",ids:["logic-adder","logic-build"]},{name:"Sequential logic",ids:["logic-ff","logic-counters"]}]},
+{course:"Operating systems",topics:[{name:"Fundamentals",ids:["os-intro","os-processes"]},{name:"Scheduling and memory",ids:["os-sched","os-paging"]},{name:"Concurrency",ids:["os-deadlock"]}]},
+{course:"Linux administration",topics:[{name:"Basics",ids:["linux-fs","linux-perms"]},{name:"Services and automation",ids:["linux-services","linux-scripting"]}]}];
+/* Suggested study order shown on the home page (a teaching sequence, independent of the menu order). */
+const PATH=[{t:"Number systems",d:"Binary, octal, decimal and hex",id:"logic-bases"},{t:"Logic gates",d:"AND, OR, NOT and Boolean algebra",id:"logic-gates"},{t:"Circuits and memory",d:"Adders, flip-flops and counters",id:"logic-adder"},{t:"How a CPU works",d:"Fetch, decode, execute",id:"arch-cycle"},{t:"Little Man Computer",d:"Program a tiny computer",id:"arch-lmc"},{t:"Operating systems",d:"Processes, scheduling, memory",id:"os-intro"},{t:"Linux administration",d:"Files, permissions, services",id:"linux-fs"}];
+(function(){const all={};COURSES.forEach(c=>c.lessons.forEach(l=>{l._c=c.title;all[l.id]=l}));const out=[],used=new Set();
+LAYOUT.forEach(c=>{const ls=[];c.topics.forEach(t=>t.ids.forEach(id=>{const l=all[id];if(l&&!used.has(id)){l.topic=t.name;used.add(id);ls.push(l)}}));out.push({title:c.course,lessons:ls})});
+COURSES.forEach(c=>c.lessons.forEach(l=>{if(!used.has(l.id)){let o=out.find(x=>x.title===l._c);if(!o){o={title:l._c,lessons:[]};out.push(o)}o.lessons.push(l)}}));
+COURSES.length=0;out.forEach(c=>{c.lessons.forEach(l=>delete l._c);if(c.lessons.length)COURSES.push(c)})})();
 const PAGES={
  notes:{title:"Notes",html:`<p>Short study notes that do not need a full lesson. Add yours here in <code>PAGES.notes</code>.</p><h3>Write what you did</h3><p>After each session, record the command you ran, what you expected and what happened. A personal command glossary becomes your fastest reference.</p><h3>Work in small stages</h3><p>Pick one stage of one roadmap, build a small lab, write down the result, then continue.</p>`}
 };

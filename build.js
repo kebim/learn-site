@@ -26,7 +26,7 @@ const tp=(a,f)=>{let p="";return a.map(x=>{const h=x.topic&&x.topic!==p?`<span c
 const flat=COURSES.flatMap(c=>c.lessons.map(l=>Object.assign({},l,{c}))),ids=new Set(flat.map(l=>l.id));
 if(ids.size!==flat.length){const d=flat.map(l=>l.id).filter((x,i,a)=>a.indexOf(x)!==i);fail("Duplicate lesson id: "+[...new Set(d)].join(", ")+". Every lesson id must be unique.")}
 Object.keys(nes).forEach(id=>{if(!ids.has(id))fail("content/"+id+".ne.html: there is no English lesson with id '"+id+"'.")});
-const href=m=>m.href||(ids.has(m.id)?m.id+".html":"../index.html#"+m.id);
+const href=m=>m.href?(/^(https?:|\/\/)/.test(m.href)?m.href:"../"+m.href):(ids.has(m.id)?m.id+".html":"../index.html#"+m.id);
 const A=m=>`<a href="${href(m)}">${m.title}</a>`;
 const item=m=>m.children?`<div class="has-sub"><button type="button" aria-expanded="false">${m.title} &#9662;</button><div class="sub">${m.children.map(c=>c.children?`<div class="grp"><b>${c.title}</b>${tp(c.children,A)}</div>`:A(c)).join("")}</div></div>`:A(m);
 fs.mkdirSync(path.join(__dirname,"lessons"),{recursive:true});
@@ -34,13 +34,13 @@ flat.forEach((l,i)=>{const q=QUIZ[l.id],ne=l.ne,text=strip(l.html),desc=text.sli
 const ld=JSON.stringify({"@context":"https://schema.org","@type":"Article",headline:l.title,description:desc,url,inLanguage:ne?["en","ne"]:"en",author:{"@type":"Person",name:"Mibek Pandey"},isPartOf:{"@type":"Course",name:l.c.title}});
 const prev=flat[i-1],next=flat[i+1];
 const page=`<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en" data-site="learn"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${e(l.title)} | Learn / Tech</title><meta name="description" content="${e(desc)}"><link rel="canonical" href="${url}">
-<link rel="stylesheet" href="../style.css"><link rel="icon" href="../assets/logo.png">
+<link rel="stylesheet" href="../style.css"><link rel="icon" href="../assets/logo.svg">
 <script type="application/ld+json">${ld}</script>
 <!-- AdSense: paste your script here after approval -->
 </head><body data-id="${l.id}">
-<header class="mast"><a class="brand" href="../index.html"><img src="../assets/logo.png" alt="" onerror="this.remove()"><span><b>LEARN</b><i>/</i>TECH</span></a><nav class="menu" id="menu" aria-label="Primary">${MENU.map(item).join("")}</nav><div class="search"><input id="q" type="search" placeholder="Search lessons  ( / )" aria-label="Search lessons" autocomplete="off"><div id="sr" hidden></div></div><button id="theme" class="ib" aria-label="Toggle light or dark theme">&#9680;</button><a class="xlink" href="${SITE.tech}">Open Tech &#8599;</a><button class="burger" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button></header>
+<header class="mast"><a class="brand" href="../index.html"><img src="../assets/logo.svg" alt="" onerror="this.remove()"><span><b>LEARN</b><i>/</i>TECH</span></a><nav class="menu" id="menu" aria-label="Primary">${MENU.map(item).join("")}</nav><div class="search"><input id="q" type="search" placeholder="Search lessons  ( / )" aria-label="Search lessons" autocomplete="off"><div id="sr" hidden></div></div><button id="theme" class="ib" aria-label="Toggle light or dark theme">&#9680;</button><a class="xlink" href="${SITE.tech}">Open Tech &#8599;</a><button class="burger" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button></header>
 <main><div class="wrap page"><aside aria-label="${e(l.c.title)}"><b>${l.c.title}</b>${tp(l.c.lessons,x=>`<a href="${x.id}.html" data-id="${x.id}" class="${x.id===l.id?"on":""}">${x.title}</a>`)}<div id="toc"></div></aside>
 <article><p class="crumb"><a href="../index.html">Learn</a> &rsaquo; ${l.c.title} &middot; about ${mins} min read</p>
 <div class="lang" role="group" aria-label="Language"><button data-l="en" class="on">English</button><button data-l="ne" ${ne?"":'disabled title="Nepali version coming soon"'}>नेपाली</button></div>

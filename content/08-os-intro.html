@@ -1,0 +1,22 @@
+---
+id: os-intro
+course: Operating systems
+title: What an operating system does
+order: 8
+quiz: Which part of the operating system always runs with full hardware privileges?
+options: The shell | The kernel | A web browser
+answer: 2
+why: The kernel is the core of the OS. It runs in privileged (kernel) mode, while shells and applications run in user mode and must ask the kernel for services.
+---
+<p>An <b>operating system (OS)</b> is the software that sits between your programs and the hardware. It does two jobs: it <b>shares</b> the machine fairly among programs, and it <b>hides</b> messy hardware details behind simple ideas such as files and processes.</p>
+<h3>The main jobs of an OS</h3>
+<table><tr><th>Job</th><th>What it manages</th><th>Example</th></tr><tr><td class="l">Process management</td><td class="l">Running programs and CPU time</td><td class="l">Scheduling, starting and stopping programs</td></tr><tr><td class="l">Memory management</td><td class="l">RAM for every process</td><td class="l">Paging and virtual memory</td></tr><tr><td class="l">File systems</td><td class="l">Storage, names and permissions</td><td class="l">Folders, ext4, NTFS</td></tr><tr><td class="l">Device management</td><td class="l">Disks, keyboards, network cards</td><td class="l">Drivers</td></tr><tr><td class="l">Security</td><td class="l">Users and access rights</td><td class="l">Logins, file permissions</td></tr></table>
+<h3>Kernel, user mode and system calls</h3>
+<p>The <b>kernel</b> is the always-running core. The CPU has at least two modes: <b>kernel mode</b>, where every instruction is allowed, and <b>user mode</b>, where programs cannot touch hardware directly. When a program needs a service, such as reading a file, it makes a <b>system call</b>, which switches into the kernel, does the work, and returns.</p>
+<pre>user program  -- read() system call -->  kernel  -->  disk driver  -->  disk
+user program  <-- data returned -------  kernel  <--  disk</pre>
+<h3>Types of operating system</h3>
+<p><b>Batch</b> systems run jobs one after another. <b>Time-sharing</b> systems (Linux, Windows, macOS) switch quickly between programs so many appear to run at once. <b>Real-time</b> systems guarantee a response within a deadline, as in car brakes. <b>Mobile</b> systems such as Android add power and touch management.</p>
+<div class="note2"><b>Try it on Linux:</b> run <code>uname -a</code> to see the kernel, <code>ps aux</code> to see processes, and <code>strace ls</code> to watch the system calls a simple command makes.</div>
+<h3>Practice</h3>
+<p>Why can an ordinary program not write directly to the disk controller?</p><details><summary>Show answer</summary><p>User mode forbids direct hardware access. The program must ask the kernel through a system call so the kernel can check permissions and share the device safely.</p></details>
